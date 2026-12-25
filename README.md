@@ -10,7 +10,7 @@
 | 读懂手里的论文 | [02 文献分析](#02-文献分析) | 带证据的问答、单篇解读、指定论文的对比矩阵 |
 | 了解一个研究方向 | [03 领域研讨](#03-领域研讨) | 技术分支、创新方法树、年度趋势和待验证的研究假设 |
 
-**快速体验**　下载 [zhizhi-demo.html](zhizhi-demo.html)，用 Chrome 或 Edge 打开。离线版提供内置论文和示例问答，无需注册或配置密钥。使用在线检索、自己的 PDF 和实时模型分析时，请按[本地运行](#本地运行)启动服务。
+**本地使用**　首次安装请看 [04 如何部署到本地](#04-如何部署到本地)。已经配置过的电脑可直接查看[日常启动与停止](#日常启动与停止)。
 
 **组织研究材料**　登录后可在「文献库」查看收藏的论文，在「我的研究」继续已有分析。工作台按研究空间组织论文与会话。开展多个课题时，先切换到对应空间，再上传材料或开始研讨。
 
@@ -269,55 +269,144 @@
 
 ---
 
-## 本地运行
+## 04 如何部署到本地
 
-推荐使用 Python 3.11、Docker Compose 和 PostgreSQL 16。下面的命令在 Windows PowerShell 中执行，工作目录为仓库根目录。
+以下步骤适用于 Windows 10/11 和 PowerShell。网站由 Python 提供页面和 API，PostgreSQL 运行在 Docker 容器里。默认访问地址为 [http://127.0.0.1:8502](http://127.0.0.1:8502)，仅本机可访问。
 
-### 1. 安装依赖
+第一次安装请从第 1 步开始。已经配置好的电脑可直接看[日常启动与停止](#日常启动与停止)。
+
+### 4.1 准备环境
+
+安装 Git、Python 3.11 和 Docker Desktop。安装 Python 时启用 Python Launcher。启动 Docker Desktop，等待 Docker 引擎运行，然后打开 PowerShell 逐行检查。
+
+```powershell
+git --version
+py -3.11 --version
+docker compose version
+docker info --format '{{.ServerVersion}}'
+```
+
+四条命令都应输出版本号。最后一条如果无法连接，请先确认 Docker Desktop 已启动。
+
+### 4.2 获取项目代码
+
+在准备存放项目的目录中执行以下命令。仓库为私有，首次克隆时请用有访问权限的 GitHub 账号登录。
+
+```powershell
+git clone https://github.com/1852lili/zhizhi.git
+Set-Location .\zhizhi
+```
+
+已有项目副本时，直接在包含 `serve_zhizhi.py`、`compose.yaml` 和 `requirements-zhizhi.txt` 的文件夹里打开 PowerShell。后续命令都在这个目录执行。
+
+### 4.3 安装 Python 依赖
 
 ```powershell
 py -3.11 -m venv .venv311
+.\.venv311\Scripts\python.exe -m pip install --upgrade pip
 .\.venv311\Scripts\python.exe -m pip install -r requirements-zhizhi.txt
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv311\Scripts\python.exe -m pip check
 ```
 
-### 2. 配置服务
+最后一条应输出 `No broken requirements found.`。下文直接使用虚拟环境里的 Python，打开新终端后也能照用。
 
-编辑根目录的 `.env`。使用仓库自带的 [Compose 配置](compose.yaml) 时，可以保留 [示例配置](.env.example) 中的本地数据库地址。
+### 4.4 配置数据库和模型
 
-| 配置项 | 用途 |
-| --- | --- |
-| `DATABASE_URL` | 必填。知之使用独立的 PostgreSQL 数据库 `zhizhi`，默认宿主机端口为 `5434` |
-| `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL` | 配置兼容的模型服务，供对话、论文分析等功能使用 |
-| `EMBEDDING_API_KEY`、`EMBEDDING_BASE_URL`、`EMBEDDING_MODEL` | 配置向量服务，用于论文图文匹配等任务 |
-| `FIELD_EMBEDDING_MODEL`、`FIELD_EMBEDDING_BASE_URL` | 指定检索排序使用的文本向量模型和接口 |
-| `ZHIZHI_PORT` | 可选，本地服务默认端口为 `8502` |
+首次部署时，复制[示例配置](.env.example)并打开编辑。下面的命令会保留已有的 `.env`。
 
-翻译由服务器执行，访客只需浏览器。首次部署时，使用运行服务的账号执行下方命令，准备英译中模型和英文分句模型并试译。服务启动时会在后台预加载模型。Windows 默认使用用户目录下的 ZhizhiTranslate。离线部署需另行携带完整的 `.argos-runtime` 目录（Git 默认忽略），否则首次安装需要联网。
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+notepad.exe .env
+```
+
+**先跑通网站**。使用仓库自带的 [Compose 配置](compose.yaml) 时，保留示例中的 `DATABASE_URL`。它连接本机 `5434` 端口上的 `zhizhi` 库。只验证网站、注册和基础英文检索时，可以先留空模型密钥。
+
+**启用 AI 功能**。按所用服务商提供的密钥、接口地址和已开通的模型名称填写下表。示例中的模型名需要与自己的账号权限匹配。
+
+| 功能 | 配置项 | 填写说明 |
+| --- | --- | --- |
+| 论文分析 | `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL` | 填写兼容接口的密钥、基础地址和模型名 |
+| 对话、中文问题改写 | `ORGANIZER_API_KEY`、`ORGANIZER_BASE_URL`、`ZHIZHI_CHAT_MODEL`、`ORGANIZER_MODEL` | 只用一套服务时，可将这四项留空，并同时留空 `EMBEDDING_API_KEY`，使对话使用 LLM 配置 |
+| 向量检索和图文匹配 | `EMBEDDING_API_KEY`、`EMBEDDING_BASE_URL`、`EMBEDDING_MODEL` | 若向量服务和对话服务使用不同密钥，请显式填写 `ORGANIZER_API_KEY`，避免对话误用向量密钥 |
+| 领域检索排序 | `FIELD_EMBEDDING_MODEL`、`FIELD_EMBEDDING_BASE_URL` | 填写文本向量模型和对应接口，复用 `EMBEDDING_API_KEY` |
+| 开放论文查找 | `UNPAYWALL_EMAIL` | 可选，填写联系邮箱后可按 DOI 查找开放版本 |
+
+保存并关闭记事本。密钥只写在本机的 `.env` 中。修改配置后，需要重新启动网站进程。
+
+### 4.5 启动并检查数据库
+
+```powershell
+docker compose up -d --wait postgres
+docker compose exec -T postgres psql -U patentmind -d zhizhi -c "SELECT current_database();"
+```
+
+第二条命令应返回 `zhizhi`。首次运行时 Docker 会拉取 PostgreSQL 16 镜像，并通过[初始化脚本](docker/postgres-init/01-create-zhizhi.sql)创建数据库。网站首次连接时会自动建表。
+
+### 4.6 准备本地英译中模型
+
+需要中文阅读功能时，首次部署执行一次以下命令。安装脚本会检查英译中模型和英文分句模型，缺少文件时需要联网下载，最后会输出一句中文试译。
 
 ```powershell
 .\.venv311\Scripts\python.exe scripts\setup_zhizhi_translation.py
 ```
 
-### 3. 启动数据库和网站
+模型保存在运行服务的 Windows 用户目录 `%LOCALAPPDATA%\ZhizhiTranslate` 下，网站启动时会后台预加载。浏览器端无需安装翻译软件。离线部署时请另行准备完整的 `.argos-runtime` 目录，Git 仓库不包含模型文件。
+
+### 4.7 启动网站并验证
+
+```powershell
+.\.venv311\Scripts\python.exe serve_zhizhi.py
+```
+
+看到「知之已启动」后保留这个终端。打开 [知之首页](http://127.0.0.1:8502)，注册本机账号，进入「技术检索」，输入 `temporal action localization`。展开「检索详情」，可以查看各个来源的返回数量和请求状态。
+
+也可以在第二个 PowerShell 窗口检查服务。
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8502/api/health
+```
+
+返回 `ok = True` 表示网站已响应。在线论文检索还需要本机能够访问学术数据源。
+
+### 日常启动与停止
+
+再次使用时，启动 Docker Desktop，在项目根目录执行以下两条命令。
 
 ```powershell
 docker compose up -d --wait postgres
 .\.venv311\Scripts\python.exe serve_zhizhi.py
 ```
 
-打开 [http://127.0.0.1:8502](http://127.0.0.1:8502)，注册账号并进入研究空间。首次连接时服务会初始化数据表。修改 `.env` 后需要重启服务。
+- **停止网站**　在运行网站的终端按 `Ctrl + C`。
+- **重启网站**　停止网站后，重新执行上面的 Python 启动命令。
+- **暂停数据库**　停止网站后执行 `docker compose stop postgres`。数据库卷会保留账号和研究记录。
 
-<details>
-<summary>已有 PostgreSQL 数据卷，提示数据库 zhizhi 不存在</summary>
+### 常见问题
 
-Compose 仅在新建数据卷时执行初始化脚本。如果沿用了旧版数据卷，确认缺少该库后执行一次以下命令，再启动网站。
+**出现 `WinError 10048`，端口已被占用**
+
+先访问[健康检查页面](http://127.0.0.1:8502/api/health)。如果已有知之服务在运行，可直接打开首页。需要加载新代码时，先在原终端按 `Ctrl + C`。如果其他程序占用了端口，可以在当前 PowerShell 窗口改用 8503。
+
+```powershell
+$env:ZHIZHI_PORT = '8503'
+.\.venv311\Scripts\python.exe serve_zhizhi.py
+```
+
+随后访问 [http://127.0.0.1:8503](http://127.0.0.1:8503)。关闭终端后，这次临时端口设置随之失效。
+
+**数据库连接失败，或提示数据库 `zhizhi` 不存在**
+
+先执行 `docker compose ps`，确认 `postgres` 状态为 `healthy`，并核对 `.env` 中的地址和端口。Compose 只在新建数据卷时执行初始化脚本。如果复用了旧数据卷，并且第 4.5 步明确提示数据库 `zhizhi` 不存在，执行一次以下命令，再重新检查数据库。
 
 ```powershell
 docker compose exec -T postgres psql -U patentmind -d postgres -c "CREATE DATABASE zhizhi"
 ```
 
-</details>
+**中文问题提示无法生成英文检索词**
+
+先用英文关键词测试，再核对第 4.4 步中的对话模型配置。检索使用英文关键词，本地英译中模型负责将论文内容翻译成中文。
 
 ## 数据与隐私
 
