@@ -1,0 +1,35 @@
+{
+  "columns": [
+    {"id": "problem", "label": "研究问题", "summary": "论文的任务、既有不足及作者要解决的关键问题。", "fallbackSections": ["problem"], "excerptLimit": 2},
+    {"id": "method", "label": "方法路线", "summary": "主要数据流、核心模块及作用。原文明示且与议题相关时补充作者采用的基线。", "fallbackSections": ["method"], "excerptLimit": 3},
+    {"id": "innovation", "label": "创新点与思路来源", "summary": "改动及位置；思路来源仅写作者明确说明的内容。", "fallbackSections": ["novelty"], "excerptLimit": 2},
+    {"id": "experiment", "label": "实验结果与结论", "summary": "关键实验、结果及其能支持的结论；数值注明数据集、指标与对照。", "fallbackSections": ["evaluation", "finding"], "excerptLimit": 3},
+    {"id": "limitation", "label": "局限与研究启发", "summary": "作者报告的局限或实验范围；研究启发明确标为推论或待验证问题。", "fallbackSections": ["limitation"], "excerptLimit": 2, "showRawExcerpt": false}
+  ],
+  "generation": {
+    "language": "简体中文",
+    "sentences": "1–2",
+    "preferredLength": [40, 80],
+    "maxLength": 120,
+    "citationLimit": 2,
+    "excerptLength": 620
+  },
+  "display": {
+    "title": "跨论文对比矩阵",
+    "paperLabel": "论文",
+    "previewLines": 5,
+    "missingText": "暂无对应证据",
+    "missingAnalysisText": "当前单篇分析未给出可核对的局限或研究启发。",
+    "singlePaperLabel": "单篇分析",
+    "evidenceLabel": "原文证据",
+    "originalLabel": "英文原文",
+    "translationLabel": "中文译文",
+    "translationExcerptLabel": "证据译文（节选）",
+    "previewTranslationMaxChars": 240,
+    "translationPending": "正在翻译…",
+    "translationUnavailable": "中文译文暂不可用。可收起后再展开重试。",
+    "matrixTranslationUnavailable": "中文译文暂不可用，仍可展开核对英文原文。",
+    "retryTranslationLabel": "重试中文译文",
+    "scrollLabel": "横向滚动查看对比维度"
+  }
+}

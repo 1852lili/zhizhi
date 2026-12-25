@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7f7fb">
+  <title>知之 · 论文研究工作台</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-search-layout">
+  <link rel="stylesheet" href="home.css?v=20261216-landscape-entry">
+  <link rel="stylesheet" href="01_technical_search/search.css?v=20261225-abstracts">
+  <link rel="stylesheet" href="02_literature_analysis/projects.css?v=20261220-workspace">
+  <link rel="stylesheet" href="library.css?v=20261220-reading-panel">
+  <link rel="stylesheet" href="03_field_landscape/field-landscape.css?v=20261222-research-network">
+  <link rel="stylesheet" href="02_literature_analysis/02_02_paper_analysis/paper-reader.css?v=20261213-guided">
+  <script src="02_literature_analysis/02_02_paper_analysis/paper-reader.js?v=20261213-evidence-fixes" defer></script>
+  <script src="auth.js?v=20261210-auth-2" defer></script>
+  <script src="02_literature_analysis/02_03_multi_paper_discussion/field-model-comparison.js?v=20261215-model-stages" defer></script>
+  <script src="02_literature_analysis/02_03_multi_paper_discussion/field-discussion.js?v=20261216-catalog-recovery" defer></script>
+  <script src="03_field_landscape/field-landscape-export.js?v=20261222-lineage" defer></script>
+  <script src="03_field_landscape/field-landscape.js?v=20261223-abstract-recovery" defer></script>
+  <script src="01_technical_search/search-client.js?v=20261225-abstracts" defer></script>
+  <script src="02_literature_analysis/02_01_chat/chat-renderer.js?v=20261217-folders" defer></script>
+  <script src="app.js?v=20261225-abstracts" defer></script>
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title" hidden>
+    <div class="auth-intro"><span class="auth-symbol">知</span><p class="eyebrow">ZHIZHI RESEARCH SPACE</p><h1>让每一项研究，<br>都有自己的空间。</h1><p>登录后继续整理论文、查看分析结果，与知知接着聊。</p></div>
+    <div class="auth-card"><div class="auth-tabs" role="tablist" aria-label="账户操作"><button type="button" id="auth-login-tab" class="active" aria-selected="true">登录</button><button type="button" id="auth-register-tab" aria-selected="false">注册</button></div><h2 id="auth-title">欢迎回来</h2><p id="auth-subtitle">进入你的论文研究工作台</p><form id="auth-form"><label id="auth-name-field" hidden>昵称<input id="auth-name" name="name" autocomplete="name" maxlength="80"></label><label>邮箱<input id="auth-email" name="email" type="email" autocomplete="email" required></label><label>密码<input id="auth-password" name="password" type="password" autocomplete="current-password" required></label><p class="auth-password-hint" id="auth-password-hint" hidden>至少 12 个字符，可使用密码管理器生成。</p><p id="auth-error" class="auth-error" role="alert" hidden></p><button id="auth-submit" class="primary-button" type="submit">登录</button></form><p class="auth-footnote">你的论文与对话保存在本机服务。首个注册账号会接收本机已有研究数据。</p></div>
+  </section>
+  <div class="site-shell" hidden>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="知之首页"><span class="brand-mark">知</span><span><strong>知之</strong></span></a>
+      <nav class="main-nav" aria-label="主导航"><a href="#home" data-nav="home">首页</a><a href="#projects" data-nav="projects">我的研究</a><a href="#library" data-nav="library">文献库</a></nav>
+      <div class="header-account"><button class="assistant-trigger" type="button" id="assistant-open">✦ 知知</button><span id="account-role" class="account-role" hidden>管理员</span><button id="account-logout" class="account-button" type="button" title="退出登录">退出登录</button></div>
+    </header>
+
+    <main>
+      <section class="view home-view" id="view-home" aria-labelledby="home-heading">
+        <div class="home-brand-stage">
+          <img class="home-brand-mark" src="assets/zhizhi-logo.png" alt="" width="1254" height="1254">
+          <h1 id="home-heading">知之</h1>
+        </div>
+        <div class="home-editorial">
+          <section class="home-feature home-feature-field" aria-labelledby="home-field-title">
+            <p class="home-field-threshold">至少 20 篇论文</p>
+            <h2 id="home-field-title">领域研讨</h2>
+            <p>从近两年会议与期刊、近五年论文趋势中，定位值得验证的突破口。</p>
+            <div class="home-field-map" aria-label="本体建模示意：研究任务通过方法、数据集与论文建立关联" role="img">
+              <span class="home-map-task">研究任务</span><span class="home-map-method">方法</span>
+              <span class="home-map-data">数据集</span><span class="home-map-paper">论文</span>
+            </div>
+            <p class="home-field-map-caption">本体建模 · 知识图谱</p>
+            <a class="home-landscape-cta" href="#landscape">开始领域研讨 ↗</a>
+          </section>
+          <div class="home-editorial-index">
+            <section class="home-feature home-feature-secondary" aria-labelledby="home-search-title">
+              <h2 id="home-search-title">技术检索</h2>
+              <p>查找相关论文，筛选年份、来源和可用 PDF。</p>
+              <a class="home-feature-link" href="#search">检索文献 <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="home-feature home-feature-secondary" aria-labelledby="home-analysis-title">
+              <h2 id="home-analysis-title">文献分析</h2>
+              <p>回到原文看方法与实验，比较模型结构。2.3 支持自选多篇做专题研讨。</p>
+              <div class="home-feature-links">
+                <a class="home-feature-link" href="#analysis">开始精读 <span aria-hidden="true">↗</span></a>
+                <a class="home-feature-link home-feature-link-secondary" href="#overview">2.3 自选多篇研讨 <span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="view content-view landscape-view" id="view-landscape" aria-labelledby="landscape-heading" hidden>
+        <div class="page-head landscape-head"><div><h1 id="landscape-heading">领域研讨</h1><p>追踪近五年研究趋势，从技术分支和原文证据中寻找研究机会。</p></div></div>
+        <form id="landscape-form" class="landscape-form"><label for="landscape-topic">研究方向</label><div class="search-input-row"><input id="landscape-topic" required minlength="2" maxlength="160" placeholder="例如：temporal action localization（英文关键词更利于检索）"><button class="primary-button" type="submit">开始研讨</button></div><p id="landscape-space"></p></form>
+        <div class="landscape-history"><label for="landscape-records">历史研讨</label><select id="landscape-records"><option value="">暂无记录</option></select></div>
+        <p id="landscape-status" role="status"></p>
+        <ol id="landscape-progress" class="landscape-progress" aria-label="研讨进度" hidden></ol>
+        <div id="landscape-result"></div>
+      </section>
+
+      <section class="view content-view" id="view-search" aria-labelledby="search-heading" hidden>
+        <div class="page-head"><div><h1 id="search-heading">技术检索</h1><p>从研究问题出发，筛选值得阅读的论文。</p></div></div>
+        <div class="content-panel"><form id="search-form" class="search-form"><label for="search-query">研究主题或关键词</label><div class="search-input-row"><input id="search-query" name="query" placeholder="例如：时间动作定位" required><button class="primary-button" type="submit">搜索论文 ↗</button></div><div class="filters"><label>发表时间<select id="search-year"><option value="all">不限</option><option value="5">近五年</option><option value="10">近十年</option></select></label><label>全文情况<select id="search-access"><option value="all">全部论文</option><option value="oa">有开放 PDF</option></select></label><label>排序方式<select id="search-sort"><option value="curated">相关度</option><option value="recent">最新发表</option></select></label></div></form></div>
+        <div class="results-heading"><h2 id="search-results-title">在线检索结果</h2><div class="results-meta"><span id="search-count"></span><div class="result-language" role="group" aria-label="论文信息显示语言"><button id="result-language-en" type="button" aria-pressed="true">原文</button><button id="result-language-zh" type="button" aria-pressed="false">中文</button></div></div></div><p id="translation-status" class="translation-status" role="status" hidden></p><div id="search-state" class="empty-state" role="status"><div class="empty-icon">⌕</div><h3>请输入研究主题或关键词</h3><p>点击“搜索论文”获取在线检索结果。</p></div><div id="paper-results" class="paper-results" aria-live="polite"></div>
+        <nav id="search-pagination" class="search-pagination" aria-label="检索结果分页" hidden>
+          <button id="search-page-prev" type="button">← 上一页</button>
+          <span id="search-page-label" aria-live="polite"></span>
+          <button id="search-page-next" type="button">下一页 →</button>
+        </nav>
+      </section>
+
+      <section class="view content-view" id="view-analysis" aria-labelledby="analysis-heading" hidden>
+        <div class="page-head"><div><span class="eyebrow">02 / READ</span><h1 id="analysis-heading">文献分析</h1><p>从原文出发，理解每篇论文，再比较不同研究。</p></div><span class="head-illustration" aria-hidden="true">▤</span></div>
+        <div class="content-panel"><h2>选择分析材料</h2><div class="mode-switch" role="tablist" aria-label="论文来源"><button id="mode-upload" role="tab" aria-selected="true" aria-controls="source-upload" type="button">上传自己的 PDF</button><button id="mode-search" role="tab" aria-selected="false" aria-controls="source-search" type="button">使用检索结果</button></div>
+          <div id="source-upload" role="tabpanel" aria-labelledby="mode-upload"><label class="upload-zone" for="pdf-upload"><span>↑</span><strong>选择论文 PDF</strong><small>最多 10 篇，每篇不超过 15 MB。点击“开始分析”后，PDF 会保存在本机服务用于查看证据页；扫描件暂不支持。</small></label><input id="pdf-upload" type="file" accept="application/pdf,.pdf" multiple hidden><ul id="upload-list" class="file-list" aria-live="polite"></ul></div>
+          <div id="source-search" role="tabpanel" aria-labelledby="mode-search" hidden><div class="setting-row"><label for="analysis-count">分析数量</label><select id="analysis-count"><option value="10">前 10 篇</option><option value="20">前 20 篇</option></select></div><div id="selected-paper-note" class="notice">选择论文后，可基于检索摘要生成可追溯的初步分析。</div><div id="analysis-paper-list" class="analysis-paper-list"></div><button class="secondary-button" data-go="search" type="button">查看检索结果 ↗</button></div>
+          <div class="panel-actions"><button id="analysis-start" class="primary-button" type="button" disabled>开始分析</button><span id="analysis-hint" role="status">请先选择 PDF 文件</span></div>
+        </div><div class="results-heading"><h2>分析结果</h2><span>研究问题 · 方法 · 结果 · 局限 · 原文证据</span></div><div id="analysis-empty" class="empty-state"><div class="empty-icon">▤</div><h3>结果会在这里整理</h3><p>分析会标出依据是 PDF 原文还是检索摘要；未明确出现的内容不会补写。</p></div><div id="analysis-results" class="analysis-results" hidden></div>
+      </section>
+
+      <section class="view content-view" id="view-overview" aria-labelledby="overview-heading" hidden>
+        <div class="page-head"><div><h1 id="overview-heading">自选多篇研讨</h1></div></div>
+        <div id="field-discussion">
+          <details id="field-materials" class="analysis-materials field-materials">
+            <summary><span class="analysis-material-summary-label">研讨材料</span><span id="field-material-summary">加载研究空间…</span></summary>
+            <form id="field-form">
+              <label for="field-topic">研究议题</label>
+              <input id="field-topic" maxlength="180" required placeholder="例如：长视频动作定位怎样兼顾显存与边界精度？">
+              <fieldset><legend id="field-paper-legend">选择研究空间中的论文</legend><div id="field-papers"></div></fieldset>
+              <button class="primary-button" type="submit" disabled>生成自选多篇研讨</button>
+            </form>
+          </details>
+          <div class="field-history" hidden><label for="field-history">研讨记录</label><select id="field-history"></select></div>
+          <p id="field-status" role="status"></p>
+          <button id="field-retry-catalog" class="secondary-button" type="button" hidden>重新加载研讨材料</button>
+          <div id="field-result"></div>
+        </div>
+      </section>
+
+      <section class="view content-view" id="view-projects" aria-labelledby="projects-heading" hidden><div class="page-head"><div><h1 id="projects-heading">我的研究</h1><p>查看当前浏览器的论文分析记录，继续研究任务。</p></div></div><div id="projects-empty" class="empty-state"><div class="empty-icon">◇</div><h3>还没有研究任务</h3><p>从技术检索或上传论文开始。</p><button class="primary-button" data-go="search" type="button">创建研究 ↗</button></div><div id="projects-list-heading" class="projects-list-heading" hidden><h2>分析记录 <span id="projects-count"></span></h2><button class="primary-button" data-go="search" type="button">新建研究 ↗</button></div><div id="project-list" class="project-list"></div></section>
+      <section class="view content-view" id="view-library" aria-labelledby="library-heading" hidden><div class="page-head"><div><h1 id="library-heading">文献库</h1><p>整理论文收藏，查看摘要、官方来源与开放 PDF。</p></div><button class="primary-button" data-go="search" type="button">检索论文 ↗</button></div><div class="results-heading"><h2>我的文献集</h2><span id="saved-paper-count">0 篇已加入</span></div><div id="saved-papers" class="paper-results"></div><div id="saved-papers-empty" class="notice">还未加入论文，请从技术检索中收藏感兴趣的文献。</div><div class="results-heading"><h2>本次会话选择的 PDF</h2></div><div id="library-state" class="notice">尚未选择本地 PDF。<button class="text-button" data-go="analysis" data-mode="upload" type="button">上传自己的 PDF ↗</button></div><details class="library-recommendations"><summary>时间动作定位 · 推荐阅读</summary><div id="library-papers" class="paper-results"></div></details></section>
+    </main>
+  </div>
+
+  <div id="assistant-backdrop" class="drawer-backdrop" hidden></div><aside id="assistant-drawer" class="assistant-drawer" aria-label="知知" aria-hidden="true" hidden><div class="drawer-head"><div><span>✦</span><h2>知知</h2></div><button id="assistant-close" type="button" aria-label="关闭知知">×</button></div><p class="drawer-intro">基于当前分析材料回答问题，并标明原文出处。</p><div class="suggestions"><button type="button" data-prompt="帮我扩展检索关键词">帮我扩展检索关键词</button><button type="button" data-prompt="比较这些论文的方法">比较这些论文的方法</button><button type="button" data-prompt="这条建议的论文依据是什么">这条建议的论文依据是什么</button></div><div id="assistant-messages" class="assistant-messages" aria-live="polite"></div><form id="assistant-form" class="assistant-form"><label class="sr-only" for="assistant-input">向知知提问</label><textarea id="assistant-input" rows="3" placeholder="向知知提问…"></textarea><button type="submit" aria-label="发送问题">发送</button></form></aside>
+</body>
+</html>

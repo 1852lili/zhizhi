@@ -1,0 +1,125 @@
+body.home-mode{
+  --home-paper:#e7f7fb;
+  --home-surface:#f8fdff;
+  --home-ink:#173644;
+  --home-muted:#476577;
+  --home-rule:#a9d4e2;
+  --home-sky:#c7edfb;
+  --home-mint:#bceee3;
+  --home-accent:#19566c;
+  --home-action-ink:#f3faf9;
+  --home-serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif;
+  background:var(--home-paper);
+}
+.home-mode .site-shell{background:radial-gradient(circle at 50% 7%,#faffff 0,#e7f7fb 55%,#dcf2f8 100%)}
+.home-mode .site-header{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);position:relative;
+  height:4rem;padding-inline:clamp(1rem,4.5vw,4.5rem);gap:.8rem;
+  background:linear-gradient(105deg,var(--home-sky),var(--home-mint));border:0;
+}
+.home-mode .site-header::after{
+  content:"";position:absolute;inset:auto 0 -.45rem;height:.95rem;pointer-events:none;
+  background:inherit;clip-path:shape(from 0 0,line to 100% 0,line to 100% 70%,curve to 0 68% with 72% 137% / 30% 26%,close);
+}
+.home-mode .site-header .brand{visibility:hidden}
+.home-mode .site-header .main-nav{grid-column:2;gap:clamp(.65rem,2.5vw,2.1rem);justify-content:center}
+.home-mode .site-header .main-nav a{padding:.55rem .16rem;border-bottom-width:2px;color:var(--home-muted);white-space:nowrap}
+.home-mode .site-header .main-nav a.active{color:var(--home-accent);border-color:var(--home-accent)}
+.home-mode .header-account{grid-column:3;justify-self:end}
+.home-mode .site-shell>main{padding:0 clamp(1rem,5vw,5rem)}
+#view-home{max-width:68rem;margin-inline:auto}
+.home-brand-stage{
+  display:grid;place-content:center;justify-items:center;gap:.2rem;
+  min-height:clamp(13rem,28svh,18rem);
+  padding:.8rem 0 1.1rem;text-align:center;
+}
+.home-brand-mark{
+  display:block;width:clamp(8.5rem,16svh,11.5rem);height:clamp(8.5rem,16svh,11.5rem);
+  object-fit:contain;
+}
+.home-brand-stage h1{
+  margin:0;color:var(--home-ink);
+  font:700 clamp(2.8rem,6svh,4.4rem)/1.05 var(--home-serif);
+  letter-spacing:.12em;text-indent:.12em;
+}
+.home-editorial{
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  align-items:stretch;gap:clamp(.75rem,1.5vw,1.15rem);
+}
+.home-editorial-index{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(.7rem,1.3vw,.9rem);min-width:0}
+.home-feature{
+  min-width:0;padding:clamp(1rem,1.8vw,1.5rem);border:1px solid var(--home-rule);
+  border-radius:.35rem;color:var(--home-ink);overflow-wrap:anywhere;
+}
+.home-feature-field{background:linear-gradient(114deg,#c8eaf9,#c0f0e5)}
+.home-feature-secondary{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#f8fdff;box-shadow:0 4px 16px #1c6b8320}
+.home-feature h2{margin:0 0 .4rem;font:700 clamp(1.5rem,2.7vw,2.3rem)/1.19 var(--home-serif)}
+.home-feature-field h2{font-size:clamp(2rem,3.7vw,3.25rem)}
+.home-feature>p{margin:0;color:var(--home-muted);font-size:clamp(.88rem,1.2vw,1rem);line-height:1.65}
+.home-feature>.home-field-threshold{margin-bottom:.35rem;font-weight:650;color:var(--home-accent)}
+.home-feature-link{
+  display:inline-block;margin-top:.7rem;color:var(--home-accent);
+  font-weight:650;font-size:.9rem;text-underline-offset:.22em;
+}
+.home-feature-link:hover{text-decoration:underline}
+.home-feature-links{display:flex;gap:0 .85rem;flex-wrap:wrap}
+.home-feature-link-secondary{font-weight:500}
+.home-field-map{
+  position:relative;isolation:isolate;display:grid;align-items:center;justify-items:center;
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);
+  min-height:4.1rem;max-width:40rem;margin:.4rem 0 .15rem;gap:.32rem;
+}
+.home-field-map::before,.home-field-map::after{
+  content:"";position:absolute;z-index:-1;inset-inline:16%;inset-block-start:50%;border-top:1px solid var(--home-accent);transform:rotate(7deg);
+}
+.home-field-map::after{transform:rotate(-7deg)}
+.home-field-map span{
+  background:var(--home-surface);border:1px solid var(--home-rule);border-radius:.3rem;
+  padding:.12rem .3rem;color:var(--home-accent);font-size:.72rem;white-space:nowrap;
+}
+.home-map-task{grid-area:1/1/3/2}
+.home-map-method{grid-area:1/2}
+.home-map-data{grid-area:2/2}
+.home-map-paper{grid-area:1/3/3/4}
+.home-feature>.home-field-map-caption{font-size:.8rem}
+.home-field-details{margin-top:.65rem}
+.home-field-details summary{
+  width:fit-content;background:var(--home-accent);border-radius:.38rem;
+  color:var(--home-action-ink);padding:.45rem .7rem;cursor:pointer;font-size:.86rem;font-weight:650;
+}
+.home-field-details summary:focus-visible{outline:2px solid var(--home-accent);outline-offset:3px}
+.home-field-details p{margin:.55rem 0 0;color:var(--home-muted);font-size:.85rem;line-height:1.55}
+.home-landscape-cta{display:inline-block;margin-top:.65rem;background:var(--home-accent);border-radius:.38rem;color:var(--home-action-ink);padding:.45rem .7rem;font-size:.86rem;font-weight:650}
+.home-landscape-cta:hover{background:#104357}
+@media(min-width:46.01rem){
+  body.home-mode{height:100dvh;overflow:hidden}
+  .home-mode .site-shell{height:100dvh;min-height:0;overflow:hidden}
+}
+@media(max-height:44rem) and (min-width:46.01rem){
+  .home-brand-stage{min-height:0;padding:.2rem 0 .45rem;gap:0}
+  .home-brand-mark{width:5.7rem;height:5.7rem}
+  .home-brand-stage h1{font-size:2.3rem}
+  .home-feature{padding:.75rem 1rem}
+  .home-feature h2{font-size:1.8rem}
+  .home-feature-field h2{font-size:2.6rem}
+  .home-field-map{min-height:2.6rem;margin:.2rem 0 .1rem}
+  .home-field-details{margin-top:.35rem}
+}
+@media(max-height:32rem) and (min-width:46.01rem){#view-home{zoom:.86}}
+@media(max-height:27rem) and (min-width:46.01rem){#view-home{zoom:.7}}
+@media(max-width:46rem){
+  .home-mode .site-header{height:3.75rem}
+  .home-mode .site-header .main-nav a{font-size:.78rem}
+  .home-mode .site-header .main-nav{gap:.55rem}
+  .home-mode .header-account .account-role{display:none}
+  .home-editorial{grid-template-columns:1fr}
+  .home-editorial-index{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .home-feature-secondary{justify-content:flex-start}
+}
+@media(max-width:32rem){
+  .home-mode .site-header{grid-template-columns:minmax(0,1fr) auto;padding-inline:.8rem}
+  .home-mode .site-header .brand{display:none}
+  .home-mode .site-header .main-nav{grid-column:1;justify-content:start}
+  .home-mode .header-account{grid-column:2}
+  .home-editorial-index{grid-template-columns:1fr}
+}

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: patentmind-postgres
+    environment:
+      POSTGRES_DB: patentmind
+      POSTGRES_USER: patentmind
+      POSTGRES_PASSWORD: patentmind_dev
+    ports:
+      - "5434:5432"
+    volumes:
+      - patentmind_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patentmind -d patentmind"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  patentmind_pgdata:
+

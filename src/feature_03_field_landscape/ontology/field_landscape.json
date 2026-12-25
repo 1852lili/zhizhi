@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "name": "科研领域本体",
+  "entities": {
+    "field": "研究方向", "theme": "研究主题", "paper": "论文", "venue": "发表来源", "year": "发表年份",
+    "problem": "研究问题", "method": "技术方法", "contribution": "创新贡献", "dataset": "数据集",
+    "metric": "评价指标", "finding": "实验发现", "limitation": "研究局限", "assumption": "适用条件"
+  },
+  "cardFields": {
+    "problem": {"type": "problem", "relation": "addresses"},
+    "method": {"type": "method", "relation": "describesMethod"},
+    "contribution": {"type": "contribution", "relation": "claimsContribution"},
+    "datasets": {"type": "dataset", "relation": "reportsDataset"},
+    "metrics": {"type": "metric", "relation": "reportsMetric"},
+    "results": {"type": "finding", "relation": "reportsFinding"},
+    "limitations": {"type": "limitation", "relation": "reportsLimitation"},
+    "assumptions": {"type": "assumption", "relation": "reportsAssumption"}
+  },
+  "relations": {
+    "contains": {"label": "包含", "from": "field", "to": "paper"},
+    "hasTheme": {"label": "具有主题", "from": "field", "to": "theme"},
+    "classifiedAs": {"label": "主题关联", "from": "theme", "to": "paper"},
+    "publishedIn": {"label": "发表在", "from": "paper", "to": "venue"},
+    "publishedInYear": {"label": "发表于", "from": "paper", "to": "year"},
+    "addresses": {"label": "研究", "from": "paper", "to": "problem"},
+    "describesMethod": {"label": "描述方法", "from": "paper", "to": "method"},
+    "claimsContribution": {"label": "声称贡献", "from": "paper", "to": "contribution"},
+    "reportsDataset": {"label": "报告数据集", "from": "paper", "to": "dataset"},
+    "reportsMetric": {"label": "报告指标", "from": "paper", "to": "metric"},
+    "reportsFinding": {"label": "报告发现", "from": "paper", "to": "finding"},
+    "reportsLimitation": {"label": "报告局限", "from": "paper", "to": "limitation"},
+    "reportsAssumption": {"label": "报告条件", "from": "paper", "to": "assumption"},
+    "targetsProblem": {"label": "旨在解决", "from": "method", "to": "problem"},
+    "evaluatedOn": {"label": "在其上评估", "from": "method", "to": "dataset"},
+    "evaluatedBy": {"label": "以其评估", "from": "method", "to": "metric"},
+    "reportsResult": {"label": "报告结果", "from": "method", "to": "finding"},
+    "limitedBy": {"label": "受限于", "from": "method", "to": "limitation"},
+    "requiresCondition": {"label": "适用条件", "from": "method", "to": "assumption"}
+  }
+}

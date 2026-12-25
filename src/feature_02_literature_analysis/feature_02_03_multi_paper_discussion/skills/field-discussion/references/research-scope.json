@@ -1,0 +1,16 @@
+{
+  "supervision": {
+    "full": "全监督",
+    "weak": "弱监督",
+    "semi": "半监督",
+    "self": "自监督",
+    "unsupervised": "无监督",
+    "unknown": "监督方式待确认"
+  },
+  "retrievalTerms": [
+    "supervised", "supervision", "training labels", "annotations", "weakly", "fully", "semi supervised",
+    "self supervised", "unsupervised", "ground truth", "video level", "training setting",
+    "dataset", "datasets", "benchmark", "we evaluate", "we train", "experiments on",
+    "数据集", "训练标注", "监督学习", "实验设置"
+  ]
+}

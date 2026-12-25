@@ -1,0 +1,17 @@
+{
+  "name": "动力电池热管理最小本体",
+  "version": "0.1.0",
+  "concepts": [
+    {"key": "thermal_management", "name": "热管理", "parent_key": "", "description": "控制电池温度及温差的技术集合", "terms": ["热管理", "温度控制", "热调节"]},
+    {"key": "liquid_cooling", "name": "液冷", "parent_key": "thermal_management", "description": "使用液体介质换热", "terms": ["液冷", "冷却液", "液体冷却"]},
+    {"key": "cooling_plate", "name": "液冷板", "parent_key": "liquid_cooling", "description": "与电池换热的板式流道部件", "terms": ["液冷板", "冷却板", "冷板"]},
+    {"key": "flow_channel", "name": "流道结构", "parent_key": "liquid_cooling", "description": "换热介质流动通道", "terms": ["流道", "蛇形通道", "并联通道"]},
+    {"key": "air_cooling", "name": "风冷", "parent_key": "thermal_management", "description": "使用气流带走热量", "terms": ["风冷", "空气冷却", "冷却风道"]},
+    {"key": "phase_change", "name": "相变储热", "parent_key": "thermal_management", "description": "利用材料相变吸收热量", "terms": ["相变材料", "相变储热", "潜热"]},
+    {"key": "heat_pipe", "name": "热管与均温", "parent_key": "thermal_management", "description": "利用热管或均温板传热", "terms": ["热管", "均温板", "蒸汽腔"]},
+    {"key": "direct_refrigerant", "name": "制冷剂直冷", "parent_key": "thermal_management", "description": "制冷剂直接参与电池换热", "terms": ["直冷", "制冷剂", "冷媒"]},
+    {"key": "temperature_sensing", "name": "温度感知", "parent_key": "thermal_management", "description": "温度采集和状态感知", "terms": ["温度传感器", "温度采集", "测温"]},
+    {"key": "control_strategy", "name": "热管理控制策略", "parent_key": "thermal_management", "description": "依据状态调节热管理系统", "terms": ["控制策略", "预测控制", "温度阈值"]},
+    {"key": "thermal_runaway", "name": "热失控防护", "parent_key": "thermal_management", "description": "抑制或隔离热失控传播", "terms": ["热失控", "热扩散", "隔热防护"]}
+  ]
+}

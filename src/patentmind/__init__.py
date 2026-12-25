@@ -1,0 +1,2 @@
+"""PatentMind application package."""
+

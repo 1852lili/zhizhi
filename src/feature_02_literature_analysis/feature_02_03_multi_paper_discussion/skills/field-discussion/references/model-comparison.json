@@ -1,0 +1,12 @@
+{
+  "stages": [
+    {"id": "input", "label": "输入", "description": "模型接收什么，例如原始视频或预提取特征。"},
+    {"id": "extract", "label": "特征提取", "description": "骨干网络或编码器怎样把输入变成可用的特征。"},
+    {"id": "process", "label": "特征处理与融合", "description": "在哪里增强、筛选或融合特征，例如 FPN、注意力和门控。"},
+    {"id": "head", "label": "任务头", "description": "哪些分支根据特征做预测，例如分类和边界回归。"},
+    {"id": "output", "label": "输出", "description": "模型最终交付什么，例如类别、分数或动作起止时间。"}
+  ],
+  "retrievalTerms": ["architecture", "framework", "pipeline", "backbone", "module", "branch", "fusion", "head", "encoder", "decoder", "skip connection", "baseline", "replaces", "input", "output", "网络", "结构", "分支", "融合", "基线"],
+  "relations": ["flow", "branch", "fusion", "skip"],
+  "changes": {"added": "新增", "replaced": "替换", "removed": "移除"}
+}
