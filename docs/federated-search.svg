@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">知之联邦检索流程</title>
+  <desc id="desc">从用户输入到通用检索和四个学科分支，合并去重后补全元数据和摘要，排序并缓存结果。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#829bad"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="1000" rx="18" fill="#fff"/>
+  <g fill="none" stroke="#829bad" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M500 58 V83"/>
+    <path d="M500 136 V161"/>
+    <path d="M500 254 V279"/>
+    <path d="M500 556 V581"/>
+    <path d="M500 656 V681"/>
+    <path d="M500 788 V813"/>
+    <path d="M500 866 V909"/>
+    <path d="M500 354 C500 383 188 365 188 401"/>
+    <path d="M308 470 C308 497 500 478 500 503"/>
+    <path d="M500 354 C500 383 396 365 396 401"/>
+    <path d="M500 470 C500 497 500 478 500 503"/>
+    <path d="M500 354 C500 383 604 365 604 401"/>
+    <path d="M692 470 C692 497 500 478 500 503"/>
+    <path d="M500 354 C500 383 812 365 812 401"/>
+    <path d="M884 470 C884 497 500 478 500 503"/>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <g transform="translate(500 16)">
+      <rect x="-79" width="158" height="42" rx="21" fill="#e0f8f0" stroke="#86cdbb" stroke-width="1.4"/>
+      <text y="27" fill="#175e54" font-size="18" font-weight="600">用户输入</text>
+    </g>
+    <g transform="translate(500 86)">
+      <rect x="-143" width="286" height="50" rx="14" fill="#eef6ff" stroke="#b6d3ee" stroke-width="1.4"/>
+      <text y="31" fill="#275477" font-size="18" font-weight="600">查询改写与学科识别</text>
+    </g>
+    <g transform="translate(500 164)">
+      <rect x="-209" width="418" height="90" rx="14" fill="#e2f7fc" stroke="#8ccede" stroke-width="1.4"/>
+      <text y="27" fill="#165970" font-size="18" font-weight="600">第一层 · 通用学术检索</text>
+      <text y="51" fill="#42596c" font-size="16" font-weight="400">OpenAIRE · Crossref · arXiv</text>
+      <text y="75" fill="#42596c" font-size="16" font-weight="400">科研通（手动扩展检索）</text>
+    </g>
+    <g transform="translate(500 282)">
+      <rect x="-169" width="338" height="72" rx="14" fill="#f0edff" stroke="#c2b7ee" stroke-width="1.4"/>
+      <text y="30" fill="#514183" font-size="18" font-weight="600">第二层 · 学科专属检索</text>
+      <text y="54" fill="#42596c" font-size="16" font-weight="400">按研究方向选择来源</text>
+    </g>
+    <g transform="translate(188 404)">
+      <rect x="-88" width="176" height="66" rx="14" fill="#f7f5ff" stroke="#d1c9ee" stroke-width="1.4"/>
+      <text y="27" fill="#504783" font-size="18" font-weight="600">计算机视觉</text>
+      <text y="51" fill="#42596c" font-size="16" font-weight="400">CVF</text>
+    </g>
+    <g transform="translate(396 404)">
+      <rect x="-88" width="176" height="66" rx="14" fill="#f7f5ff" stroke="#d1c9ee" stroke-width="1.4"/>
+      <text y="27" fill="#504783" font-size="18" font-weight="600">自然语言处理</text>
+      <text y="51" fill="#42596c" font-size="16" font-weight="400">ACL Anthology</text>
+    </g>
+    <g transform="translate(604 404)">
+      <rect x="-88" width="176" height="66" rx="14" fill="#f7f5ff" stroke="#d1c9ee" stroke-width="1.4"/>
+      <text y="27" fill="#504783" font-size="18" font-weight="600">医学研究</text>
+      <text y="51" fill="#42596c" font-size="16" font-weight="400">PubMed</text>
+    </g>
+    <g transform="translate(812 404)">
+      <rect x="-88" width="176" height="66" rx="14" fill="#f7f5ff" stroke="#d1c9ee" stroke-width="1.4"/>
+      <text y="27" fill="#504783" font-size="18" font-weight="600">生物学</text>
+      <text y="51" fill="#42596c" font-size="16" font-weight="400">Europe PMC</text>
+    </g>
+    <g transform="translate(500 506)">
+      <rect x="-183" width="366" height="50" rx="14" fill="#eef6ff" stroke="#b6d3ee" stroke-width="1.4"/>
+      <text y="31" fill="#275477" font-size="18" font-weight="600">合并通用与学科检索结果、去重</text>
+    </g>
+    <g transform="translate(500 584)">
+      <rect x="-195" width="390" height="72" rx="14" fill="#fff4e0" stroke="#eac486" stroke-width="1.4"/>
+      <text y="30" fill="#78521d" font-size="18" font-weight="600">第三层 · 元数据补全</text>
+      <text y="54" fill="#42596c" font-size="16" font-weight="400">查询 Crossref，按 DOI 跨库匹配</text>
+    </g>
+    <g transform="translate(500 684)">
+      <rect x="-261" width="522" height="104" rx="14" fill="#fff0f2" stroke="#ebb8c3" stroke-width="1.4"/>
+      <text y="34" fill="#854157" font-size="18" font-weight="600">第四层 · 缺失摘要补全</text>
+      <text y="58" fill="#42596c" font-size="16" font-weight="400">仅对摘要缺失或不完整的论文依次尝试</text>
+      <text y="82" fill="#42596c" font-size="16" font-weight="400">出版社及会议官网 → Unpaywall → 公开 PDF 摘要解析</text>
+    </g>
+    <g transform="translate(500 816)">
+      <rect x="-141" width="282" height="50" rx="14" fill="#eef6ff" stroke="#b6d3ee" stroke-width="1.4"/>
+      <text y="31" fill="#275477" font-size="18" font-weight="600">相关性排序与缓存</text>
+    </g>
+    <g transform="translate(500 912)">
+      <rect x="-92" width="184" height="46" rx="23" fill="#e0f8f0" stroke="#86cdbb" stroke-width="1.4"/>
+      <text y="29" fill="#175e54" font-size="18" font-weight="600">返回检索结果</text>
+    </g>
+  </g>
+</svg>
